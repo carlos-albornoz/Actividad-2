@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descuento en Almacén</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #a2fd8c;
+            margin: 30px;
+        }
+
+        .contenedor{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2,h3{
+            text-align: center;
+        }
+
+        .resultado{
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+<script>
+
+document.write("<h2>REPUBLICA BOLIVARIANA DE VENEZUELA</h2>");
+document.write("<h3>INSTITUTO UNIVERSITARIO POLITECNICO 'SANTIAGO MARIÑO'</h3>");
+document.write("<h3>EXTENSION MERIDA</h3>");
+document.write("<h3>ESCUELA DE INGENIERIA DE SISTEMAS</h3>");
+document.write("<hr>");
+document.write("<h3>ESTRUCTURAS CONDICIONALES - DESCUENTO EN ALMACEN</h3>");
+
+let compra;
+let descuento = 0;
+let total;
+
+compra = parseFloat(prompt("Ingrese el monto total de la cmpra:"));
+
+while (isNaN(compra) || compra <= 0) {
+    compra = parseFloat(prompt("error. Ingrese un monto valido:"));
+}
+
+if (compra > 1000) {
+
+    descuento = compra * 0.20;
+    total = compra - descuento;
+
+    document.write("<div class='resultado'>");
+    document.write("<br><strong>Monto de compra:</strong> $" + compra.toFixed(2));
+    document.write("<br><strong>Descuento aplicado (20%):</strong> $" + descuento.toFixed(2));
+    document.write("<br><strong>Total a pagar:</strong> $" + total.toFixed(2));
+    document.write("</div>");
+
+} else {
+
+    total = compra;
+
+    document.write("<div class='resultado'>");
+    document.write("<br><strong>Monto de compra:</strong> $" + compra.toFixed(2));
+    document.write("<br><strong>No aplica descuento.</strong>");
+    document.write("<br><strong>Total a pagar:</strong> $" + total.toFixed(2));
+    document.write("</div>");
+}
+
+</script>
+
+</div>
+
+</body>
+</html>

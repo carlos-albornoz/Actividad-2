@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra de Camisas</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #a6fa91;
+            margin: 30px;
+        }
+
+        .contenedor{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2,h3{
+            text-align: center;
+        }
+
+        .resultado{
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+<script>
+
+document.write("<h2>REPUBLICA BOLIVARIANA DE VENEZUELA</h2>");
+document.write("<h3>INSTITUTO UNIVERSITARIO POLITECNICO 'SANTIAGO MARIÑO'</h3>");
+document.write("<h3>EXTENSION MERIDA</h3>");
+document.write("<h3>ESCUELA DE INGENIERIA DE SISTEMAS</h3>");
+document.write("<hr>");
+document.write("<h3>ESTRUCTURAS CONDICIONALES - COMPRA DE CAMISAS</h3>");
+
+let cantidad;
+let precio;
+let totalCompra;
+let descuento;
+let totalPagar;
+
+cantidad = parseInt(prompt("Ingrese la cantidad de camisas:"));
+
+while(isNaN(cantidad) || cantidad <= 0){
+    cantidad = parseInt(prompt("Error. Ingrese una cantidad valida:"));
+}
+precio = parseFloat(prompt("Ingrese el precio de cada camisa:"));
+
+while(isNaN(precio) || precio <= 0){
+    precio = parseFloat(prompt("Error. Ingrese un precio valido:"));
+}
+
+totalCompra = cantidad * precio;
+
+if(cantidad >= 3){
+    descuento = totalCompra * 0.20;
+}
+else{
+    descuento = totalCompra * 0.10;
+}
+
+totalPagar = totalCompra - descuento;
+document.write("<div class='resultado'>");
+document.write("<br><strong>Cantidad de camisas:</strong> " + cantidad);
+document.write("<br><strong>Precio por camisa:</strong> $" + precio.toFixed(2));
+document.write("<br><strong>Total de compra:</strong> $" + totalCompra.toFixed(2));
+document.write("<br><strong>Descuento aplicado:</strong> $" + descuento.toFixed(2));
+document.write("<br><strong>Total a pagar:</strong> $" + totalPagar.toFixed(2));
+document.write("</div>");
+
+</script>
+
+</div>
+
+</body>
+</html>

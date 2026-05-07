@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intereses Bancarios</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #a6fa91;
+            margin: 30px;
+        }
+
+        .contenedor{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2,h3{
+            text-align: center;
+        }
+
+        .resultado{
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+<script>
+
+document.write("<h2>REPUBLICA BOLIVARIANA DE VENEZUELA</h2>");
+document.write("<h3>INSTITUTO UNIVERSITARIO POLITECNICO 'SANTIAGO MARIÑO'</h3>");
+document.write("<h3>EXTENSION MERIDA</h3>");
+document.write("<h3>ESCUELA DE INGENIERIA DE SISTEMAS</h3>");
+document.write("<hr>");
+document.write("<h3>ESTRUCTURAS CONDICIONALES - INTERESES BANCARIOS</h3>");
+
+let capital;
+let interes;
+let total;
+
+capital = parseFloat(prompt("Ingrese la cantidad invertida en el banco:"));
+
+while (isNaN(capital) || capital <= 0) {
+    capital = parseFloat(prompt("error. Ingrese una cantidad valida:"));
+}
+//voy a suponer una tasa de interes de 10%
+interes = capital * 0.10;
+
+if (interes > 7000) {
+    total = capital + interes;
+
+    document.write("<div class='resultado'>");
+    document.write("<br><strong>Capital invertido:</strong> $" + capital.toFixed(2));
+    document.write("<br><strong>Interes generado </strong> $" + interes.toFixed(2));
+    document.write("<br><strong>El interes supera los $7000.</strong>");
+    document.write("<br><strong>El interes sera reinvertido.</strong>");
+    document.write("<br><strong>Monto final en la cuenta:</strong> $" + total.toFixed(2));
+    document.write("</div>");
+
+} else {
+    total = capital + interes;
+    document.write("<div class='resultado'>");
+    document.write("<br><strong>Capital invertido:</strong> $" + capital.toFixed(2));
+    document.write("<br><strong>Interes generado:</strong> $" + interes.toFixed(2));
+    document.write("<br><strong>El interes no supera los $7000.</strong>");
+    document.write("<br><strong>No se realizara reinversion.</strong>");
+    document.write("<br><strong>Monto final en la cuenta:</strong> $" + total.toFixed(2));
+    document.write("</div>");
+}
+
+</script>
+
+</div>
+
+</body>
+</html>
